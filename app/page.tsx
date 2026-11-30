@@ -1,101 +1,25 @@
 import Image from "next/image";
+import Link from "next/link";
 import LeadForm from "./lead-form";
-
-const services = [
-  {
-    number: "01",
-    title: "3D model building",
-    description:
-      "Machine-control and rover site models structured around the project plans and the equipment workflow.",
-  },
-  {
-    number: "02",
-    title: "Site takeoffs",
-    description:
-      "Quantity takeoffs for earthwork, paving, concrete, pipe, and associated materials from approved project files.",
-  },
-  {
-    number: "03",
-    title: "Drone data",
-    description:
-      "Progress and surface-data workflows that help teams compare field conditions with project surfaces.",
-  },
-  {
-    number: "04",
-    title: "GPS consulting",
-    description:
-      "Setup, troubleshooting, calibration, localization, control, and crew training for supported systems.",
-  },
-];
+import { organizationId, servicePath, serviceSchema, services, siteUrl } from "./services/service-data";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "ProfessionalService"],
+  "@type": "Organization",
+  "@id": organizationId,
   name: "Borchardt Construction Technology",
-  url: "https://borchardtct.com",
-  logo: "https://borchardtct.com/images/bct-logo-transparent.png",
-  image: "https://borchardtct.com/images/bct-hero-earthwork.webp",
+  url: `${siteUrl}/`,
+  logo: `${siteUrl}/images/bct-logo-transparent.png`,
+  image: `${siteUrl}/images/bct-hero-earthwork.webp`,
   description:
     "Construction drafting, 3D machine-control models, site takeoffs, drone data processing, and GPS support for construction teams.",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Construction technology services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "3D machine-control models",
-          description:
-            "Machine-control and rover site models structured around project plans, grading surfaces, and equipment workflows.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Site takeoffs",
-          description:
-            "Quantity takeoffs for earthwork, paving, concrete, pipe, and associated materials from approved project files.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Construction drafting",
-          description:
-            "Plan-based drafting support for construction teams, prepared around the agreed project scope and deliverable format.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "3D land and surface modeling",
-          description:
-            "Digital terrain, grading, and surface models prepared from approved project files for field and office workflows.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Drone data processing",
-          description:
-            "Progress and surface-data workflows that help teams compare field conditions with project surfaces.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "GPS rover setup and calibration",
-          description:
-            "Setup, troubleshooting, calibration, localization, control, and crew training for supported systems.",
-        },
-      },
-    ],
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: serviceSchema(service),
+    })),
   },
 };
 
@@ -255,11 +179,18 @@ export default function Home() {
             <div className="grid gap-4 md:grid-cols-2">
               {services.map((service) => (
                 <article
-                  key={service.number}
-                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition-colors hover:border-white/25 sm:p-9"
+                  key={service.slug}
+                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition-colors hover:border-white/25 focus-within:border-bct-yellow/60 sm:p-9"
                 >
                   <p className="mb-5 font-mono text-sm text-bct-yellow">{service.number}</p>
-                  <h3 className="mb-4 text-2xl tracking-tight sm:text-3xl">{service.title}</h3>
+                  <h3 className="mb-4 text-2xl tracking-tight sm:text-3xl">
+                    <Link
+                      href={servicePath(service.slug)}
+                      className="underline decoration-bct-yellow/60 underline-offset-4 transition-colors hover:text-bct-yellow focus-visible:text-bct-yellow"
+                    >
+                      {service.title}
+                    </Link>
+                  </h3>
                   <p className="max-w-md text-base leading-relaxed text-white/60">{service.description}</p>
                 </article>
               ))}
