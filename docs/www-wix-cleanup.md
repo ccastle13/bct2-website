@@ -9,8 +9,8 @@ this PR.
 The 2026-11-30 weekly SEO audit recorded the following **page impressions** for
 `sc-domain:borchardtct.com` from November 1–28, 2026, inclusive. These are the
 legacy rows recorded in that audit, not a verified exhaustive export. This run
-could not authenticate a fresh Search Console page query or list submitted
-sitemaps. An unlisted URL does not mean zero impressions.
+could not get a fresh authenticated page export or verify the submitted sitemap
+list. An unlisted URL does not mean zero impressions.
 
 Public `GET` checks on 2026-11-30 followed each HTTPS `www` URL to its final
 response. The first hop was `301` to `https://borchardtct.com` with the same path,
@@ -26,7 +26,13 @@ headers do not identify the deployed Worker version.
 | `/copy-of-3d-model-request` | 1 | 301 | 404 |
 
 The HTTP `/blank-2` sample first upgraded to HTTPS on `www`, then followed the
-same `301` → apex `404` path. To finish checking coverage, export **Performance
+same `301` → apex `404` path. To reproduce the HTTPS chain with a read-only GET:
+
+```sh
+curl -sSL -D - -o /dev/null https://www.borchardtct.com/blank-2
+```
+
+To finish checking coverage, export **Performance
 → Search results → Web → Pages** for the dates above, with no query filter.
 Review all page rows with impressions for `www` and old Wix paths on either
 host. If using the API, query the `page` dimension alone and paginate the
@@ -86,6 +92,6 @@ live `robots.txt` points directly to the apex sitemap. This verifies the public
 URLs, not the exact sitemap submission, date, or status in Search Console.
 Removing a [sitemap report entry][sitemaps] does not deindex its URLs.
 
-[worker]: ../cloudflare/bct-site-proxy/README.md
+[worker]: ../cloudflare/bct-site-proxy/worker.js
 [removals]: https://support.google.com/webmasters/answer/9689846
 [sitemaps]: https://support.google.com/webmasters/answer/7451001
